@@ -141,12 +141,117 @@ t = time.gmtime(0)
 print(t)
 
 case012:
+# 函数以浮点数计算的秒数返回当前的CPU时间。用来衡量不同程序的耗时，比time.time()更有用。
+# Python 3.8 已移除 clock() 方法 可以使用 time.perf_counter() 或 time.process_time() 方法替代。
+if __name__ == '__main__':
+    import time
+    import random
+    play_it = input('do you want to play it.(\'y\' or \'n\')')
+    while play_it == 'y':
+        c = input('input a character:\n')
+        i = random.randint(0,2 ** 32) % 100
+        print('please input a number you guess:\n')
+        start = time.process_time()
+        a = time.time()
+        guess = int(input('input your guess:\n'))
+        while guess != i:
+            if guess > i:
+                print('please input a little smaller')
+                guess = int(input('input your guess:\n'))
+            else:
+                print('please input a little bigger')
+                guess = int(input('input yout guess:\n'))
+        end = time.process_time()
+        b = time.time()
+        var_ = b - a
+        var = (end - start)
+        print(var_)
+        if var_ < 15:
+            print('you are very clever!')
+        elif var_ < 25:
+            print('you are normal!')
+        else:
+            print('you are stupid!')
+        print('Congradulations')
+        print('The number you guess is %d' % i)
+        play_it = input('do you want to play it.')
 
 
 case013:
+# 函数以浮点数计算的秒数返回当前的CPU时间。用来衡量不同程序的耗时，比time.time()更有用。
+# Python 3.8 已移除 clock() 方法 可以使用 time.perf_counter() 或 time.process_time() 方法替代。
+if __name__ == "__main__":
+    import time
+
+    # start = time.clock()
+    start = time.perf_counter()
+    print(start)
+    for i in range(100):
+        print(i)
+    end = time.perf_counter()
+    print('different is %6.7f' % (end - start))
 case014:
+if __name__ == '__main__':
+    import time
+    start = time.time()
+    for i in range(3000):
+        print(i)
+    end = time.time()
+    print(end - start)
+
 case015:
+if __name__ == "__main__":
+    import time
+    tl = time.ctime(time.time())
+    print(tl[:3])
+    print(tl)
+    testl = time.asctime(time.localtime(time.time()))
+    print(testl)
+
+    testlist = time.asctime(time.gmtime(time.time()))
+    print(testlist)
+
 case016:
+# 列表使用实例
+#新建列表
+testlist = [10086,'中国移动',[1,2,4,5]]
+
+#访问列表长度
+print(testlist.__len__())
+print(len(testlist))
+
+#到列表结尾
+print(testlist[1:])
+
+#向列表添加元素
+testlist.append('I\'m new here')
+print(testlist)
+#访问列表最后一个元素
+print(testlist[-1])
+
+#弹出列表索引值为1，-1的元素
+print(testlist.pop(1))
+print(testlist)
+print(testlist.pop(-1))
+print(testlist)
+
+matrix = [
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+]
+print(matrix)
+print(matrix[1])
+#访问列[1]
+col2 = [row[1] for row in matrix]
+print(col2)
+
+col2even = [row[1] for row in matrix if row[1] % 2 == 0]
+print(col2even)
+
+col2even_ = [i for i in col2 if i % 2 == 0]
+print(col2even_)
+
 case017:
 case018:
 case019:
